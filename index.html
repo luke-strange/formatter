@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Custom Column to List Converter</title>
+</head>
+<body>
+  <h3>Column to Custom-Separated List</h3>
+
+  <textarea id="input" rows="10" cols="30" placeholder="Paste your column data here"></textarea>
+  <br><br>
+
+  <label>Separator: </label>
+  <input type="text" id="separator" value=", ">
+  <br><br>
+
+  <label>Wrap each item with: </label>
+  <input type="text" id="wrap" placeholder="Optional">
+  <br><br>
+
+  <label><input type="checkbox" id="brackets">Wrap with brackets</label>
+  <br><br>
+
+  <button onclick="convert()">Convert</button>
+  <br><br>
+
+  <textarea id="output" rows="5" cols="50" placeholder="Result will appear here"></textarea>
+
+  <script>
+    function convert() {
+      const input = document.getElementById('input').value;
+      const separator = document.getElementById('separator').value;
+      const wrap = document.getElementById('wrap').value;
+      const useBrackets = document.getElementById('brackets').checked;
+
+      // Split input by line breaks, filter out empty lines
+      const items = input.split(/\r?\n/).filter(item => item.trim() !== '');
+
+      // Wrap each item if wrap character is provided
+      const wrapped = wrap ? items.map(item => wrap + item.trim() + wrap) : items.map(item => item.trim());
+
+      // Join using the custom separator
+      let result = wrapped.join(separator);
+
+      // Optionally wrap entire list in brackets
+      if (useBrackets) result = `(${result})`;
+
+      document.getElementById('output').value = result;
+    }
+  </script>
+</body>
+</html>
